@@ -1,0 +1,260 @@
+/* 五幕共用第一幕的对话层，不改变舞台布局。 */
+/* 只在时代叙述使用透明卷轴。内边距避开左右卷边和上下毛边。 */
+#dialog.era-sheet{
+  --paper-width:min(98vw,clamp(840px,64vw,1060px));
+  width:var(--paper-width);height:min(96dvh,calc(var(--paper-width) * .79));
+  max-height:none;padding:0;border:0;background:transparent;box-shadow:none;
+  overflow:visible;font-size:clamp(15px,1.18vw,19px);
+}
+#dialog.era-sheet article{
+  height:100%;padding:0 14.8% 0 16.8%;border:none;
+  background:url(era-scroll.png) center / 113.5% 121% no-repeat;
+  filter:drop-shadow(0 .9em 1.1em #0e050499);
+  display:flex;flex-direction:column;justify-content:center;
+}
+#dialog.era-sheet article::before,#dialog.era-sheet article::after{
+  content:"";flex:0 0 8.4%;
+}
+#dialog.era-sheet .close{top:7%;right:12.5%;font-size:1.55em;min-width:36px;min-height:36px}
+#dialog.era-sheet :is(.kicker,h2,.actions){flex:none}
+#dialog.era-sheet .kicker{color:#613b22}
+#dialog.era-sheet .era-copy{
+  min-height:0;overflow:auto;overscroll-behavior:contain;
+  scrollbar-color:#80553290 transparent;scrollbar-width:thin;
+}
+#dialog.era-sheet .era-copy:focus-visible{outline:1px solid #875e3b;outline-offset:2px}
+#dialog.era-sheet p{text-indent:2em;margin:0;line-height:1.82;text-wrap:pretty}
+#dialog.era-sheet p+p{margin-top:.66em}
+#dialog.era-sheet .actions{margin:1.15em 0 0;position:relative}
+/* 原图上下有透明留白，按中间牌面的比例设置点击区域。 */
+#dialog.era-sheet #meetShen{
+  width:min(100%,18.5em);aspect-ratio:5.5;min-height:44px;
+  padding:0;border:0;box-shadow:none;
+  background:url(encounter-button.png) center / 100% auto no-repeat;
+  display:grid;place-items:center;white-space:nowrap;
+  font-size:.98em;line-height:1.25;letter-spacing:.08em;color:#fff1d3;
+}
+#dialog.era-sheet #meetShen:focus-visible{outline-color:var(--wine)}
+#dialog.era-sheet .era-copy.more{mask-image:linear-gradient(#000 calc(100% - 1.6em),transparent)}
+#dialog.era-sheet .era-copy.more+.actions::before{
+  content:"";position:absolute;bottom:calc(100% + .4em);left:50%;
+  width:.48em;height:.48em;border:solid #784320;border-width:0 1.5px 1.5px 0;
+  transform:translateX(-50%) rotate(45deg);pointer-events:none;
+}
+@media(max-width:800px){
+  #dialog.era-sheet{height:min(96dvh,795px)}
+  #dialog.era-sheet p{line-height:1.7}
+  #dialog.era-sheet p+p{margin-top:.5em}
+}
+@media(max-width:600px){
+  #dialog.era-sheet{width:100vw}
+  #dialog.era-sheet .kicker{font-size:.8em;letter-spacing:.03em}
+  #dialog.era-sheet .kicker::before,#dialog.era-sheet .kicker::after{display:none}
+  #dialog.era-sheet .close{right:10.5%;top:5%;font-size:1.35em}
+  #dialog.era-sheet h2{font-size:clamp(18px,5.5vw,24px);letter-spacing:.04em}
+  #dialog.era-sheet article{padding-inline:16.5% 13%}
+  #dialog.era-sheet p{line-height:1.62}
+  #dialog.era-sheet .actions{margin-top:.95em}
+  #dialog.era-sheet #meetShen{font-size:min(4.1vw,15px);letter-spacing:.045em}
+}
+@media(max-height:560px){
+  #dialog.era-sheet h2{font-size:1.32em;margin:.12em 0 .4em}
+  #dialog.era-sheet .actions{margin-top:.95em}
+  #dialog.era-sheet #meetShen{max-width:17em}
+}
+#encounter{
+  --gold-ink:#eed1a2;
+  --stroke:rgba(220,175,111,.42);
+  position:fixed;inset:0;width:100%;height:100dvh;max-height:none;max-width:none;
+  border:0;padding:0;margin:0;color:#f8eacf;background:transparent;box-shadow:none;
+  font-size:clamp(14px,min(1.23vw,2.18vh),26px);overflow:auto;
+}
+#encounter[open]{display:grid;place-items:center;animation:shen-in .45s ease-out}
+#encounter::backdrop{
+  background:radial-gradient(ellipse at 50% 48%,#10090694 20%,#0b050574 78%,#05020287);
+  backdrop-filter:none;animation:shen-in .35s ease-out
+}
+@keyframes shen-in{from{opacity:0}to{opacity:1}}
+#encounter button{color:inherit}
+#encounter button:hover{color:#ffdf9c;text-shadow:0 0 .6em #eda85844}
+#encounter button:focus-visible{outline:2px solid #f7cb83;outline-offset:2px}
+.shen-scene{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:36% 64%;
+  width:min(68vw,121vh,1500px);margin:3vh auto;
+  box-shadow:0 1.2em 3.5em #070200b5,0 0 0 1px #f2d09773;
+  background:#1e1511;
+}
+/* 原图的装订边朝上，纸纹横贯肖像区和文字区。只旋转底图。 */
+.dialogue-paper{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  container-type:size;background:#321d15;
+}
+.dialogue-paper::before{
+  content:"";position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;
+  transform:translate(-50%,-50%) rotate(90deg);
+  background:url(dialogue-paper.png) center / 100% 100% no-repeat;
+}
+.dialogue-paper::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,#18090410 12%,#16080361 55%,#16080366);
+  box-shadow:inset 0 0 1.6em #19070266;
+}
+.shen-art{
+  position:relative;align-self:center;margin:0;overflow:hidden;
+  width:100%;aspect-ratio:3/4;
+}
+.shen-art img{
+  display:block;position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;
+  box-shadow:0 .22em .75em #11050399;
+}
+.shen-art span{
+  position:absolute;z-index:1;top:8%;left:9%;writing-mode:vertical-rl;
+  padding:.17em .1em;letter-spacing:.1em;color:#f8dbc2;
+  background:#8c301fe3;border:2px solid #eed5af;outline:1px solid #9a3d27;
+  font-family:"STKaiti","KaiTi",var(--font);font-size:1.02em;line-height:1.1;
+}
+.shen-panel{
+  padding:2.15em 2.35em 1.65em;position:relative;display:flex;
+  flex-direction:column;min-width:0;
+  text-shadow:0 1px 3px #190904;
+}
+#shenClose{position:absolute;right:.56em;top:.44em;font:1.4em/1.5 var(--font);width:1.5em;color:#ddc29c}
+.shen-head{display:flex;align-items:center;color:var(--gold-ink);gap:.8em;white-space:nowrap}
+#shenName{font:normal 1.89em/1.35 var(--font);letter-spacing:.13em;color:#ffdfaa;outline:none}
+.shen-head>span{letter-spacing:.04em;font-size:.88em;color:#dbc3a1}
+.shen-head small{border:1px solid #ca8059a3;color:#e0a17e;font-size:.67em;letter-spacing:.1em;padding:.17em .35em}
+.shen-rule{
+  margin:.85em 0 0;height:1px;position:relative;
+  background:linear-gradient(90deg,#e8c48690 0%,#e8c48650 75%,transparent);
+}
+.shen-rule:before{content:"";position:absolute;top:0;left:.12em;width:.29em;aspect-ratio:1;transform:translateY(-50%) rotate(45deg);background:#d4a462}
+.shen-body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:1.1em 0;gap:.76em}
+#shenText{
+  font:normal 1.46em/1.86 "STKaiti","KaiTi","Kaiti SC",var(--font);
+  letter-spacing:.045em;display:flex;align-items:flex-start;text-align:left;width:100%;
+  min-height:3.72em;white-space:pre-wrap;text-wrap:wrap;
+}
+#encounter #shenText:hover{color:inherit;text-shadow:none}
+#encounter[data-part="question"] #shenText,#encounter[data-part="reply"] #shenText{
+  font-size:1.25em;line-height:1.68;min-height:3.36em
+}
+#encounter[data-part="intro"] #shenText{min-height:6.2em;padding-top:.62em}
+/* 用本页全文预留高度，逐字显示时不推移肖像和继续按钮。 */
+#encounter[data-part="intro"] #shenText::before{
+  content:attr(aria-label);visibility:hidden;flex:0 0 100%;margin-right:-100%;pointer-events:none;
+}
+#shenChoices{display:grid;gap:.43em}
+#shenChoices button{
+  font-family:var(--font);font-size:.93em;letter-spacing:.012em;line-height:1.5;
+  padding:.53em .78em;text-align:left;border:1px solid var(--stroke);background:#e5b26608;
+}
+#shenChoices button::first-letter{color:#f0c17b}
+#shenChoices button:hover,#shenChoices button:focus-visible{background:#87512b47;border-color:#deb475}
+#shenGift{display:flex;align-items:center;gap:.9em;animation:shen-in .6s ease;color:#f7d294;font-size:1.09em}
+#shenGift .token{flex:none;width:5.45em;filter:drop-shadow(0 .25em .35em #0007)}
+#encounter[data-part="question"] .shen-foot{display:none}
+.shen-foot{display:flex;align-items:center;justify-content:flex-end;border-top:1px solid #976e435c;padding-top:.9em;min-height:3.3em}
+#encounter #shenNext{
+  font-size:.92em;letter-spacing:.1em;color:#ffdfac;white-space:nowrap;
+  border:1px solid #cc945d9c;padding:.48em 1em;
+  background:linear-gradient(120deg,#883220,#601e12);
+  box-shadow:inset 0 0 0 2px #4c180f,inset 0 0 0 3px #dbad7d40;
+}
+#shenNext:after{content:"";display:inline-block;width:.45em;height:.45em;margin-left:.65em;transform:rotate(45deg) translateY(-.1em);border-top:1px solid;border-right:1px solid}
+#encounter #shenNext:hover{filter:brightness(1.2)}
+@media(max-aspect-ratio: 13/10) and (min-width:761px){
+  .shen-scene{width:88vw}
+  #encounter{font-size:1.6vw}
+}
+@media(max-height:570px) and (min-aspect-ratio: 13/10){
+  #encounter{font-size:clamp(12px,1.65vw,16px)}
+  .shen-scene{width:min(88vw,160vh);grid-template-columns:33% 67%;margin:2vh auto}
+  .shen-panel{padding:1.18em 1.65em}
+  .shen-body{padding:.65em 0;gap:.45em}
+  #shenChoices button{padding:.33em .56em}
+  .shen-foot{padding-top:.3em;min-height:2.8em}
+}
+@media(max-width:760px) and (max-aspect-ratio:13/10){
+  #encounter{font-size:clamp(14px,3.95vw,19px)}
+  .shen-scene{width:min(92vw,510px);margin:3dvh auto;display:flex;align-items:center;flex-direction:column}
+  .dialogue-paper::before{background-size:cover;background-position:left center}
+  .dialogue-paper::after{background:linear-gradient(#18090410 15%,#16080366 55%)}
+  .shen-art{width:min(51vw,31dvh,250px)}
+  .shen-panel{width:100%;padding:1.25em 1.32em 1.18em}
+  .shen-head{gap:.6em}
+  .shen-head>span{font-size:.84em}
+  #shenName{font-size:1.5em;letter-spacing:.08em}
+  .shen-head small{font-size:.62em}
+  #shenClose{right:.3em;top:.27em}
+  .shen-body{padding:.9em 0;gap:.6em}
+  #shenText{font-size:1.25em;line-height:1.7}
+  #encounter[data-part="question"] #shenText,#encounter[data-part="reply"] #shenText{font-size:1.12em}
+  #shenChoices button{padding:.56em .65em;font-size:.94em}
+  .shen-foot{padding-top:.5em}
+  #encounter #shenNext{font-size:.88em;padding:.65em .79em}
+  #shenGift{font-size:1em}
+  #shenGift .token{width:4.2em}
+}
+@media(max-width:360px){
+  .shen-head{gap:.38em}
+  .shen-head>span{font-size:.75em}
+  .shen-panel{padding:1.2em}
+  #encounter #shenNext{font-size:.83em}
+}
+@media(prefers-reduced-motion:reduce){#encounter::backdrop{animation:none}}
+/* 提前留出选项和信物的空间，逐字显示时保持行首位置稳定。 */
+body:has(#encounter[open]) #hot{visibility:hidden}
+#encounter[data-part="question"] #shenChoices[hidden]{display:grid!important;visibility:hidden}
+#encounter[data-part="reply"] #shenGift[hidden]{display:flex!important;visibility:hidden;animation:none}
+@media(max-width:760px) and (max-aspect-ratio:13/10){
+  #encounter[data-part="intro"] #shenText{padding-top:0;min-height:5.2em}
+  #encounter[data-part="question"] #shenText{min-height:3.6em}
+}
+@media(max-width:480px) and (max-height:690px){
+  .shen-scene{margin:2dvh auto}
+  .shen-art{width:min(40vw,20dvh)}
+  .shen-panel{padding:1.1em}
+  .shen-head{gap:.35em}
+  .shen-rule{margin-top:.5em}
+  .shen-body{padding:.65em 0;gap:.5em}
+  #shenChoices button{padding:.4em .5em}
+}
+
+#encounter:not([data-act="act01"]) .shen-head{padding-right:1.18em;flex-wrap:wrap;row-gap:.32em}
+#encounter:not([data-act="act01"]) #identity{white-space:normal;line-height:1.5}
+#encounter[data-act="act04"] #identity{font-size:.78em}
+#giftCaption{line-height:1.55}
+#giftCaption small{display:block;color:#ebd2ad;font-size:.81em;margin-top:.3em}
+#dialog.era-sheet[open]{animation:page .45s ease-out}
+/* 来信与回信共用整张信纸，纹理随正文滚动。 */
+#dialog:is(.incoming,.writing){
+  background:#ebd9b6 url(letter-paper.png) center / 100% 100% no-repeat local;
+  border-color:transparent;
+  scrollbar-color:#88613c transparent;
+}
+#dialog:is(.incoming,.writing) article{border-color:transparent}
+#dialog.incoming{width:min(93vw,740px)}
+.incoming article{padding-inline:clamp(1.1em,4vw,3.3em)}
+#receivedBody{margin:1.4em 0;letter-spacing:.035em}
+#receivedBody p{white-space:pre-line;line-height:1.95;margin:.75em 0}
+#receivedBody p:not(:first-child,:last-child,:nth-last-child(2)){text-indent:2em}
+#receivedBody p:nth-last-child(2){border-top:1px solid #93693966;padding-top:1em}
+#receivedBody p:last-child{text-align:right;color:#682d1b;margin:1.5em 0}
+.incoming .actions{flex-wrap:wrap}
+.final-lines{white-space:pre-line;max-width:88%;overflow-wrap:anywhere}
+#end .bar{flex-wrap:wrap;max-width:90%;row-gap:.7em}
+@media(max-aspect-ratio:11/10){
+  [data-id="act05"] #hot{--shift:0cqw}
+  #end{justify-content:safe center}
+  #end .memories{margin:.6em auto}
+  #end .final-lines{margin:4vw 0;line-height:1.8}
+}
+@media(max-width:760px) and (max-aspect-ratio:13/10){
+  .shen-scene .shen-art{width:min(51vw,31dvh,250px)}
+  #encounter[data-act="act04"] #identity{max-width:12em;text-wrap:balance}
+  #encounter:not([data-act="act01"]) .shen-head{padding-right:1em;column-gap:.55em}
+}
+@media(max-width:480px) and (max-height:690px){
+  .shen-scene .shen-art{width:min(40vw,20dvh)}
+}
+@media(prefers-reduced-motion:reduce){#dialog.era-sheet[open]{animation:none}}

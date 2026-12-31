@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>青春中国·觉醒之路 —— 百年救亡中的青春群像</title>
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="era-scroll.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="shen.css">
+<script defer src="acts.js"></script>
+<script defer src="shen-script.js"></script>
+<script defer src="music.js"></script>
+<script defer src="main.js"></script>
+<script defer src="shen.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="warmPaperKey" color-interpolation-filters="sRGB">
+  <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  8 0 0 0 -1.8" result="paper"/>
+  <feComposite in="SourceGraphic" in2="paper" operator="in"/>
+</filter>
+<!-- Only fade the dark paper backing at render time. Keep the supplied files intact. -->
+<filter id="paperKey" color-interpolation-filters="sRGB">
+  <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  8 0 0 0 -1.18" result="paper"/>
+  <feComposite in="SourceGraphic" in2="paper" operator="in"/>
+</filter>
+<symbol id="ticket" viewBox="0 0 36 24"><path d="M2 2H34V8Q27 12 34 16V22H2V16Q9 12 2 8ZM24 3V6M24 9V14M24 17V21M10 10H19M10 14H16"/></symbol>
+<symbol id="ornament" viewBox="0 0 400 60"><g fill="none" stroke="currentColor" stroke-width="1.2">
+<path d="M2 42H137L159 32 182 42 206 26 221 37 239 32 262 42H398M123 48H277M163 54H237M178 36A23 23 0 0 1 222 32M142 42 165 42 178 35M223 42 237 36 248 42M200 1V9M186 4 189 11M214 4 211 11M173 11 179 17M227 11 221 17M163 22 173 25M237 22 227 25"/>
+<path d="M63 42l5 -3 5 3 -5 3ZM327 42l5 -3 5 3 -5 3Z" fill="currentColor"/></g></symbol>
+</defs></svg>
+<main id="theater" class="closed intro">
+  <div class="scene" aria-hidden="true">
+    <div class="back"></div>
+    <div class="floor"></div><div class="step"></div><div class="step lower"></div>
+    <img id="left" class="wing" alt=""><img id="right" class="wing" alt="">
+    <div class="mist"></div>
+  </div>
+  <section id="play" aria-labelledby="actTitle" inert>
+    <header>
+      <button id="pass" title="戏票 · 时代信物与剧场说明" aria-label="青春中国，打开戏票与时代信物">青春中国<svg class="icon"><use href="#ticket"/></svg></button>
+      <h2 id="actTitle" tabindex="-1"></h2>
+    </header>
+    <div class="screen">
+      <button id="surface" aria-label="播放片段" aria-describedby="description" tabindex="-1">
+        <video id="film" playsinline preload="metadata" aria-label="剧场放映"></video>
+        <img id="still" alt="">
+      </button>
+      <div id="error" hidden><p>片段暂时无法放映</p><button id="retry">重新载入</button></div>
+    </div>
+    <p class="sr" id="description"></p>
+    <div id="controls" role="group" aria-label="放映控制">
+      <button id="toggle"><span id="glyph"></span><span id="verb">播放</span></button>
+      <button id="credit" title="查看片段说明"></button>
+      <span id="time"></span>
+      <input id="seek" type="range" value="0" min="0" max="1" step=".05" aria-label="播放进度">
+      <button id="mute" hidden>静音</button><input id="volume" type="range" min="0" max="1" step=".05" value=".75" hidden aria-label="音量">
+      <button id="cc" hidden>字幕</button>
+      <button id="skip">跳过片段</button>
+    </div>
+    <button id="hot" hidden><span></span><em></em></button>
+    <nav aria-label="剧幕">
+      <button id="prev">上一幕</button><div id="acts"></div><button id="next">下一幕</button>
+    </nav>
+  </section>
+  <div class="drape" aria-hidden="true"><div></div><div></div></div>
+  <div class="fixed" aria-hidden="true"><i></i><i></i><b></b></div>
+  <section id="welcome">
+    <svg class="ornament" viewBox="0 0 400 60" aria-hidden="true"><use href="#ornament"/></svg>
+    <h1>青春中国<span>·</span>觉醒之路</h1>
+    <h2>百年救亡中的青春群像</h2>
+    <p>一百多年前，也有与你年纪相仿的年轻人。<br>他们面对着不同的时代、不同的难题，却都在寻找自己的答案。<br>今晚，剧场为你而开。</p>
+    <button id="enter" type="button" title="领取戏票 · 入场">
+      <img src="entry-ticket.png" width="2172" height="724" alt="领取戏票 · 入场" draggable="false">
+    </button>
+  </section>
+  <section id="end" hidden></section>
+  <audio id="score" preload="auto" loop></audio>
+  <button id="musicToggle" type="button" aria-label="背景音乐" aria-pressed="true" title="关闭背景音乐">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 17V6l11-2v11M9 9l11-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <g fill="currentColor" transform="skewY(-10)"><ellipse cx="6.4" cy="19" rx="3.4" ry="2.6"/><ellipse cx="17.4" cy="19" rx="3.4" ry="2.6"/></g>
+      <path class="off" d="M3 3l18 18" stroke="currentColor" stroke-width="1.7"/>
+    </svg>
+  </button>
+  <div id="dust" aria-hidden="true"></div>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<dialog id="encounter" aria-labelledby="shenName">
+  <div class="shen-scene">
+    <div class="dialogue-paper" aria-hidden="true"></div>
+    <figure class="shen-art">
+      <img id="portrait" hidden alt="沈怀远的水墨半身肖像。戴圆框眼镜，穿蓝袖上衣和深色马甲。" width="1086" height="1448">
+      <span id="actSeal" aria-hidden="true"></span>
+    </figure>
+    <section class="shen-panel">
+      <button id="shenClose" aria-label="关闭青年对话" title="关闭青年对话">×</button>
+      <div class="shen-head">
+        <h2 id="shenName" tabindex="-1"></h2>
+        <span id="identity"></span><small>虚构人物</small>
+      </div>
+      <div class="shen-rule" aria-hidden="true"></div>
+      <div class="shen-body">
+        <button id="shenText" title="点击显示本段全文" aria-describedby="shenHint"></button>
+        <span class="sr" id="shenHint">点击显示本段全文</span>
+        <span class="sr" id="shenLine" aria-live="polite" aria-atomic="true"></span>
+        <div id="shenChoices" role="group" aria-label="选择你的回答" hidden></div>
+        <div id="shenGift" hidden role="status"></div>
+      </div>
+      <div class="shen-foot">
+        <button id="shenNext">继续</button>
+      </div>
+    </section>
+  </div>
+</dialog>
+<div role="status" id="status" class="sr"></div>
+<noscript>请启用 JavaScript 观看本剧。</noscript>
+</body></html>
